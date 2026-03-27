@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+
+{% block title %}Resultado - Doc Shield{% endblock %}
+
+{% block content %}
+<div class="mt-8 space-y-6">
+    <div class="text-center mb-8">
+        <a href="/doc-shield" class="inline-flex items-center text-sm font-semibold text-blue-600 hover:text-blue-500 mb-6 transition-colors bg-blue-50 hover:bg-blue-100 px-4 py-2 rounded-full">
+            <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+            Novo Caso
+        </a>
+        <h2 class="text-3xl font-extrabold text-slate-800 tracking-tight">O que você precisa saber</h2>
+    </div>
+
+    <!-- Card Diagnósticos Diferenciais -->
+    <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden transform transition hover:shadow-md">
+        <div class="bg-rose-50/50 border-b border-rose-100 px-6 py-5 flex items-center gap-3">
+            <span class="text-3xl">🚨</span>
+            <h3 class="text-xl font-bold text-rose-900 tracking-tight">Diagnósticos Diferenciais</h3>
+        </div>
+        <div class="p-6">
+            <ul class="space-y-4">
+                {% for item in resultado['diagnosticos_diferenciais'] %}
+                <li class="flex items-start text-slate-700 bg-rose-50/30 p-3 rounded-xl">
+                    <svg class="h-6 w-6 text-rose-400 mr-3 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+                    <span class="font-medium text-[1.05rem]">{{ item }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <!-- Card Exames Faltantes -->
+    <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden transform transition hover:shadow-md">
+        <div class="bg-indigo-50/50 border-b border-indigo-100 px-6 py-5 flex items-center gap-3">
+            <span class="text-3xl">🧪</span>
+            <h3 class="text-xl font-bold text-indigo-900 tracking-tight">Exames Faltantes</h3>
+        </div>
+        <div class="p-6">
+            <ul class="space-y-4">
+                {% for item in resultado['exames_faltantes'] %}
+                <li class="flex items-start text-slate-700 bg-indigo-50/30 p-3 rounded-xl">
+                    <svg class="h-6 w-6 text-indigo-400 mr-3 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+                    <span class="font-medium text-[1.05rem]">{{ item }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <!-- Card Escalas Obrigatórias -->
+    <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden transform transition hover:shadow-md">
+        <div class="bg-amber-50/50 border-b border-amber-100 px-6 py-5 flex items-center gap-3">
+            <span class="text-3xl">📊</span>
+            <h3 class="text-xl font-bold text-amber-900 tracking-tight">Escalas Obrigatórias</h3>
+        </div>
+        <div class="p-6">
+            <ul class="space-y-4">
+                {% for item in resultado['escalas_obrigatorias'] %}
+                <li class="flex items-start text-slate-700 bg-amber-50/30 p-3 rounded-xl">
+                    <svg class="h-6 w-6 text-amber-400 mr-3 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+                    <span class="font-medium text-[1.05rem]">{{ item }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <!-- Área de RLHF -->
+    <div class="mt-12 bg-slate-800 rounded-3xl shadow-xl border border-slate-700 p-8 sm:p-10 text-center" id="feedback-container">
+        <h4 class="text-2xl font-bold text-white mb-8 tracking-tight">Este Escudo salvou o seu plantão?</h4>
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+            <button onclick="sendFeedback({{ log_id }}, true)" class="group flex-1 sm:flex-none inline-flex justify-center items-center px-8 py-4 rounded-2xl bg-emerald-500 text-white font-bold text-lg hover:bg-emerald-400 shadow-lg shadow-emerald-500/20 focus:ring-4 focus:ring-emerald-500/30 transition-all active:scale-95">
+                <span class="text-2xl mr-3 group-hover:scale-110 transition-transform">👍</span> Sim, salvou
+            </button>
+            <button onclick="sendFeedback({{ log_id }}, false)" class="group flex-1 sm:flex-none inline-flex justify-center items-center px-8 py-4 rounded-2xl bg-slate-600 text-white font-bold text-lg hover:bg-slate-500 shadow-lg shadow-slate-900/50 focus:ring-4 focus:ring-slate-500/30 transition-all active:scale-95 border border-slate-500/50">
+                <span class="text-2xl mr-3 group-hover:scale-110 transition-transform">👎</span> Não, alucinou
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function sendFeedback(logId, isUseful) {
+            fetch('/doc-shield/feedback', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    log_id: logId,
+                    feedback_util: isUseful
+                })
+            })
+            .then(response => {
+                if(response.ok) {
+                    const container = document.getElementById('feedback-container');
+                    container.innerHTML = `
+                        <div class="flex flex-col items-center justify-center gap-4 animate-fade-in">
+                            <div class="bg-emerald-500/20 p-4 rounded-full">
+                                <svg class="w-10 h-10 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                            </div>
+                            <h4 class="text-2xl font-bold text-white tracking-tight">Obrigado pelo feedback!</h4>
+                            <p class="text-slate-400 text-base">Sua contribuição ajuda a melhorar o Doc Shield todos os dias.</p>
+                        </div>
+                    `;
+                } else {
+                    alert('Erro ao enviar feedback. Tente novamente.');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Erro na comunicação. Tente novamente.');
+            });
+        }
+    </script>
+</div>
+
+<style>
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+        animation: fadeIn 0.4s ease-out forwards;
+    }
+</style>
+{% endblock %}

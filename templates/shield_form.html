@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Doc Shield - Preveja a Visita de Roda{% endblock %}
+
+{% block content %}
+<div class="bg-white rounded-3xl shadow-xl overflow-hidden mt-8 border border-slate-100">
+    <div class="bg-gradient-to-br from-indigo-600 via-blue-600 to-sky-500 p-10 text-white text-center transform shadow-inner">
+        <h1 class="text-4xl font-extrabold tracking-tight mb-3">🛡️ Doc Shield</h1>
+        <p class="text-blue-100 text-xl font-medium">Preveja a Visita de Roda</p>
+    </div>
+    
+    <div class="p-8 sm:p-10">
+        <div class="mb-10 text-center text-slate-500">
+            <p class="text-lg">Insira os dados do paciente para prever as perguntas do chefe.</p>
+        </div>
+
+        <form action="/doc-shield/analisar" method="POST" class="space-y-8">
+            <div>
+                <label for="especialidade" class="block text-sm font-semibold text-slate-700 mb-2">Especialidade <span class="text-rose-500">*</span></label>
+                <div class="relative">
+                    <select id="especialidade" name="especialidade" required class="appearance-none block w-full rounded-xl border-0 py-3.5 px-4 text-slate-900 shadow-sm ring-1 ring-inset ring-slate-200 focus:ring-2 focus:ring-inset focus:ring-blue-600 font-medium sm:text-base sm:leading-6 bg-slate-50 focus:bg-white transition-colors cursor-pointer">
+                        <option value="" disabled selected>Selecione uma especialidade</option>
+                        <option value="Cirurgia Geral">Cirurgia Geral</option>
+                        <option value="Clínica Médica">Clínica Médica</option>
+                        <option value="UTI">UTI</option>
+                        <option value="Pediatria">Pediatria</option>
+                        <option value="Medicina de Emergência">Medicina de Emergência</option>
+                        <option value="Ginecologia e Obstetrícia">Ginecologia e Obstetrícia</option>
+                    </select>
+                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
+                        <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" /></svg>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <label for="input_residente" class="block text-sm font-semibold text-slate-700 mb-2">Resumo do Caso <span class="text-rose-500">*</span></label>
+                <textarea id="input_residente" name="input_residente" rows="7" required placeholder="Digite os dados do paciente, anamnese, exame físico e evolução..." class="block w-full rounded-xl border-0 py-3.5 px-4 text-slate-900 shadow-sm ring-1 ring-inset ring-slate-200 placeholder:text-slate-400 focus:ring-2 focus:ring-inset focus:ring-blue-600 sm:text-base sm:leading-6 bg-slate-50 focus:bg-white transition-colors"></textarea>
+            </div>
+
+            <div class="pt-4">
+                <button type="submit" class="group flex w-full justify-center rounded-2xl bg-blue-600 px-4 py-4 text-xl font-bold text-white shadow-lg shadow-blue-600/30 hover:bg-blue-500 hover:shadow-blue-500/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 transition-all active:scale-[0.98] items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 group-hover:rotate-12 transition-transform">
+                      <path fill-rule="evenodd" d="M12.516 2.17a7.5 7.5 0 0 0-1.032 0 11.209 11.209 0 0 1 4.284 5.831c-1.156-.334-2.41-.499-3.768-.499s-2.613.165-3.768.499a11.21 11.21 0 0 1 4.284-5.831ZM15.042 21.842a11.207 11.207 0 0 0 4.285-5.831c-1.157.333-2.41.498-3.769.498-1.358 0-2.612-.165-3.768-.498a11.21 11.21 0 0 0 4.284 5.831 7.5 7.5 0 0 0 1.032 0Z" clip-rule="evenodd" />
+                    </svg>
+                    Blindar meu Plantão
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
